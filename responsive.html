@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Color Boxes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 4vw, 3rem);
+      background: #f4f5f7;
+    }
+
+    .site-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+      grid-template-areas:
+        "header header"
+        "nav nav"
+        "hero hero"
+        "content sidebar"
+        "cards cards"
+        "footer footer";
+      gap: clamp(.75rem, 2vw, 1.25rem);
+      width: min(100%, 1100px);
+      margin: 0 auto;
+    }
+
+    .layout-box {
+      min-height: 5rem;
+      border-radius: .75rem;
+    }
+
+    .header { grid-area: header; min-height: 6rem; background: #ef476f; }
+    .nav { grid-area: nav; min-height: 3.5rem; background: #ffd166; }
+    .hero { grid-area: hero; min-height: 12rem; background: #06d6a0; }
+    .content { grid-area: content; min-height: 18rem; background: #118ab2; }
+    .sidebar { grid-area: sidebar; min-height: 18rem; background: #7b2cbf; }
+    .card-one { background: #f78c6b; }
+    .card-two { background: #5e60ce; }
+    .card-three { background: #90be6d; }
+    .footer { grid-area: footer; min-height: 6rem; background: #f4a261; }
+
+    .cards {
+      grid-area: cards;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: inherit;
+    }
+
+    @media (max-width: 640px) {
+      .site-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "nav"
+          "hero"
+          "content"
+          "sidebar"
+          "cards"
+          "footer";
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-layout" aria-label="Responsive website layout preview">
+    <header class="layout-box header"></header>
+    <nav class="layout-box nav" aria-label="Navigation"></nav>
+    <section class="layout-box hero" aria-label="Hero area"></section>
+    <main class="layout-box content" aria-label="Main content"></main>
+    <aside class="layout-box sidebar" aria-label="Sidebar"></aside>
+    <section class="cards" aria-label="Content cards">
+      <div class="layout-box card-one"></div>
+      <div class="layout-box card-two"></div>
+      <div class="layout-box card-three"></div>
+    </section>
+    <footer class="layout-box footer"></footer>
+  </div>
+</body>
+</html>
